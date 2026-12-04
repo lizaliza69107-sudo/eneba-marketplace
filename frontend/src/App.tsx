@@ -106,6 +106,9 @@ function App() {
                 <h2>{product.name}</h2>
                 <p>{product.platform}</p>
                 <strong>{formatPrice(product.priceCents)}</strong>
+<button style={{ marginTop: '12px', display: 'block' }}>
+  ♡ Add to Favorites
+</button>
               </div>
             </article>
           ))}
