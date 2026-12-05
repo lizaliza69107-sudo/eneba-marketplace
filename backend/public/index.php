@@ -22,6 +22,22 @@ try {
         echo json_encode(list_products($_GET));
         exit;
     }
+if (preg_match('#^/api/products/([0-9]+)/offers$#', $path, $matches)) {
+    $productId = (int) $matches[1];
+
+    $statement = db()->prepare(
+        'SELECT s.name AS seller, o.price_cents
+         FROM offers o
+         JOIN sellers s ON s.id = o.seller_id
+         WHERE o.product_id = :product_id
+         ORDER BY o.price_cents ASC'
+    );
+
+    $statement->execute(['product_id' => $productId]);
+
+    echo json_encode($statement->fetchAll(PDO::FETCH_ASSOC));
+    exit;
+}
 
     http_response_code(404);
     echo json_encode(['error' => 'Not found']);
