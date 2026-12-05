@@ -16,3 +16,14 @@ export type Offer = {
   seller: string
   price_cents: number
 }
+
+export type CartItem = {
+  offerId: number
+  productId: number
+  name: string
+  platform: string
+  seller: string
+  priceCents: number
+  coverColor: string
+  quantity: number
+}

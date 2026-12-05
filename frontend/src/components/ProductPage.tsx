@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api.ts'
 import { formatPrice } from '../formatPrice.ts'
-import type { Offer, Product } from '../types.ts'
+import type { CartItem, Offer, Product } from '../types.ts'
 
 type Props = {
   productId: number
   favoriteIds: number[]
   setFavoriteIds: (ids: number[]) => void
+  onAddToCart: (item: CartItem) => void
 }
 
-export default function ProductPage({ productId, favoriteIds, setFavoriteIds }: Props) {
+export default function ProductPage({ productId, favoriteIds, setFavoriteIds, onAddToCart }: Props) {
   const [product, setProduct] = useState<Product | null>(null)
   const [offers, setOffers] = useState<Offer[] | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -70,6 +71,24 @@ export default function ProductPage({ productId, favoriteIds, setFavoriteIds }: 
                 <li key={offer.id}>
                   <span>{offer.seller}</span>
                   <strong>{formatPrice(offer.price_cents)}</strong>
+                  <button
+                    className="primary"
+                    type="button"
+                    onClick={() =>
+                      onAddToCart({
+                        offerId: offer.id,
+                        productId: product.id,
+                        name: product.name,
+                        platform: product.platform,
+                        seller: offer.seller,
+                        priceCents: offer.price_cents,
+                        coverColor: product.coverColor,
+                        quantity: 1,
+                      })
+                    }
+                  >
+                    Add to cart
+                  </button>
                 </li>
               ))}
             </ul>
