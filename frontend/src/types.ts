@@ -1,0 +1,18 @@
+export type Product = {
+  id: number
+  name: string
+  platform: string
+  priceCents: number
+  coverColor: string
+}
+
+export type Catalog = {
+  products: Product[]
+  platforms: string[]
+}
+
+export type Offer = {
+  id: number
+  seller: string
+  price_cents: number
+}

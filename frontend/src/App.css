@@ -12,19 +12,11 @@
   border-bottom: 1px solid #2a2d34;
 }
 
-.topbar strong {
+.logo {
+  color: inherit;
   font-size: 20px;
-}
-
-.topbar input {
-  flex: 1;
-  min-width: 180px;
-  width: min(420px, 100%);
-  padding: 10px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: #23262d;
-  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 main {
@@ -54,12 +46,79 @@ main {
   font-size: 13px;
 }
 
-.toolbar select {
+.toolbar select,
+.toolbar input {
   padding: 8px 10px;
   border: 0;
   border-radius: 8px;
   background: #23262d;
   color: #fff;
+}
+
+.count {
+  color: #b8bec8;
+}
+
+.cover-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.info h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.favorite {
+  margin-top: 12px;
+  display: block;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #2c313a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  gap: 24px;
+}
+
+.cover.large {
+  min-height: 320px;
+}
+
+.platform,
+.from {
+  color: #9aa1ab;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #3dd68c;
+}
+
+.offers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.offers li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #2a2d34;
+}
+
+@media (max-width: 640px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 .status {
