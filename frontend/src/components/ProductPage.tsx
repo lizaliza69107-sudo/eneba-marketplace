@@ -47,7 +47,11 @@ export default function ProductPage({ productId, favoriteIds, setFavoriteIds, on
       {product && (
         <div className="detail-layout">
           <div className="cover large" style={{ background: product.coverColor }}>
-            {product.name}
+            <img
+              src={`/covers/${product.name.toLowerCase().replaceAll(' ', '-')}${product.name === 'Neon Racer' ? '.png' : '.svg'}`}
+              alt={`${product.name} game cover`}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
           </div>
           <div>
             <p className="platform">{product.platform}</p>

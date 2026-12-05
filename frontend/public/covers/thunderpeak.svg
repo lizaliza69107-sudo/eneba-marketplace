@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#334155"/>
+  <polygon points="300,120 430,620 170,620" fill="#94a3b8"/><polyline points="300,220 250,340 320,340 260,500" fill="none" stroke="#fef08a" stroke-width="16"/>
+  <text x="36" y="740" fill="#ffffff" font-family="system-ui,sans-serif" font-size="42" font-weight="700">Thunderpeak</text>
+</svg>

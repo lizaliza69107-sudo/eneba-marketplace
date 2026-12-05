@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#0284c7"/>
+  <circle cx="300" cy="250" r="90" fill="#e0f2fe"/><path d="M40 640 L300 360 L560 640 Z" fill="#fff" opacity=".9"/>
+  <text x="36" y="740" fill="#ffffff" font-family="system-ui,sans-serif" font-size="42" font-weight="700">Frostline</text>
+</svg>

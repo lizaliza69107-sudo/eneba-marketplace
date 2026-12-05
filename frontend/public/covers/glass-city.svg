@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#4f46e5"/>
+  <rect x="90" y="220" width="90" height="400" fill="#c7d2fe"/><rect x="210" y="140" width="110" height="480" fill="#e0e7ff"/><rect x="350" y="280" width="140" height="340" fill="#a5b4fc"/>
+  <text x="36" y="740" fill="#ffffff" font-family="system-ui,sans-serif" font-size="42" font-weight="700">Glass City</text>
+</svg>

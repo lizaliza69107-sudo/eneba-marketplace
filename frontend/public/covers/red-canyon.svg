@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#b91c1c"/>
+  <path d="M0 500 L120 280 L220 460 L340 180 L470 480 L600 320 V800 H0 Z" fill="#fecaca"/>
+  <text x="36" y="740" fill="#ffffff" font-family="system-ui,sans-serif" font-size="42" font-weight="700">Red Canyon</text>
+</svg>

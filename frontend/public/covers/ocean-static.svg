@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#0f766e"/>
+  <path d="M0 430 Q150 360 300 430 T600 430 V800 H0 Z" fill="#99f6e4"/><path d="M0 520 Q150 450 300 520 T600 520 V800 H0 Z" fill="#ccfbf1"/>
+  <text x="36" y="740" fill="#ffffff" font-family="system-ui,sans-serif" font-size="42" font-weight="700">Ocean Static</text>
+</svg>
