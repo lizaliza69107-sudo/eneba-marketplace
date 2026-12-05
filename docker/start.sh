@@ -4,7 +4,7 @@ set -e
 if [ -n "$DATABASE_URL" ]; then
   ready=0
   for attempt in 1 2 3 4 5 6 7 8 9 10; do
-    if psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f /var/www/backend/database/setup.sql; then
+    if php /var/www/backend/bin/init-db.php; then
       ready=1
       break
     fi
