@@ -62,6 +62,11 @@ main {
   font-size: 13px;
 }
 
+.toolbar label:first-child {
+  flex: 1;
+  min-width: 180px;
+}
+
 .toolbar select,
 .toolbar input {
   padding: 8px 10px;
@@ -125,7 +130,8 @@ main {
 
 .topbar nav {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   margin-left: auto;
 }
 

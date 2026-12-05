@@ -74,7 +74,11 @@ export default function Catalog({ favoriteIds, setFavoriteIds }: Props) {
       {catalog && catalog.products.length === 0 && (
         <p className="status">No games match your search.</p>
       )}
-      {catalog && <p className="count">{catalog.products.length} games found</p>}
+      {catalog && (
+        <p className="count">
+          {catalog.products.length === 1 ? '1 game found' : `${catalog.products.length} games found`}
+        </p>
+      )}
 
       <section className="grid">
         {catalog?.products.map((product) => (
