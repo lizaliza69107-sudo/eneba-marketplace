@@ -84,9 +84,13 @@ export default function Catalog({ favoriteIds, setFavoriteIds }: Props) {
         {catalog?.products.map((product) => (
           <article key={product.id} className="card">
             <a className="cover-link" href={`#/product/${product.id}`}>
-              <div className="cover" style={{ background: product.coverColor }}>
-                {product.name}
-              </div>
+            <div className="cover" style={{ background: product.coverColor }}>
+            <img
+  src={`/covers/${product.name.toLowerCase().replaceAll(' ', '-')}.png`}
+  alt={`${product.name} game cover`}
+  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+/>
+</div>
             </a>
             <div className="info">
               <h2>
