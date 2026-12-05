@@ -23,7 +23,7 @@ function formatPrice(cents: number) {
 
 function App() {
   const [query, setQuery] = useState('')
-const [isFavorite, setIsFavorite] = useState(false)
+const [favoriteIds, setFavoriteIds] = useState<number[]>([])
   const [platform, setPlatform] = useState('')
   const [sort, setSort] = useState('name')
   const [catalog, setCatalog] = useState<Catalog | null>(null)
@@ -107,8 +107,8 @@ const [isFavorite, setIsFavorite] = useState(false)
                 <h2>{product.name}</h2>
                 <p>{product.platform}</p>
                 <strong>{formatPrice(product.priceCents)}</strong>
-<button style={{ marginTop: '12px', display: 'block' }} onClick={() => setIsFavorite(!isFavorite)}>
-  {isFavorite ? '♥ Remove from Favorites' : '♡ Add to Favorites'}
+<button style={{ marginTop: '12px', display: 'block' }} onClick={() => setFavoriteIds(favoriteIds.includes(product.id) ? favoriteIds.filter(id => id !== product.id) : [...favoriteIds, product.id])}>
+{favoriteIds.includes(product.id) ? '♥ Remove from Favorites' : '♡ Add to Favorites'}
 </button>
               </div>
             </article>
