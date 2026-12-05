@@ -5,6 +5,8 @@ import { addToCart, readCart, saveCart } from './cart.ts'
 import AuthPage from './components/AuthPage.tsx'
 import CartPage from './components/CartPage.tsx'
 import Catalog from './components/Catalog.tsx'
+import CheckoutPage from './components/CheckoutPage.tsx'
+import OrdersPage from './components/OrdersPage.tsx'
 import ProductPage from './components/ProductPage.tsx'
 import type { CartItem, User } from './types.ts'
 
@@ -53,6 +55,10 @@ export default function App() {
     page = <CartPage items={cart} onChange={updateCart} />
   } else if (route === '#/login' || route === '#/register') {
     page = <AuthPage mode={route === '#/login' ? 'login' : 'register'} onSuccess={setUser} />
+  } else if (route === '#/checkout') {
+    page = <CheckoutPage user={user} items={cart} onOrdered={() => updateCart([])} />
+  } else if (route === '#/orders') {
+    page = <OrdersPage user={user} />
   }
 
   return (
@@ -62,6 +68,7 @@ export default function App() {
         <nav>
           <a href="#/store">Store</a>
           <a href="#/cart">Cart ({itemCount})</a>
+          <a href="#/orders">Orders</a>
           {user ? (
             <button
               type="button"

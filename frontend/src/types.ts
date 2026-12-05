@@ -23,6 +23,19 @@ export type Offer = {
   price_cents: number
 }
 
+export type Order = {
+  id: number
+  totalCents: number
+  createdAt: string
+  items: {
+    productName: string
+    sellerName: string
+    quantity: number
+    priceCents: number
+    keys: string[]
+  }[]
+}
+
 export type CartItem = {
   offerId: number
   productId: number

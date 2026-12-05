@@ -143,6 +143,22 @@ main {
   max-width: 760px;
 }
 
+.notice {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #1d3b2c;
+  color: #b8f5d4;
+}
+
+.orders {
+  list-style: none;
+  padding: 0;
+}
+
+.order {
+  margin-top: 20px;
+}
+
 .form {
   display: grid;
   gap: 12px;

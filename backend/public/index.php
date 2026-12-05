@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../lib/db.php';
 require __DIR__ . '/../lib/auth.php';
+require __DIR__ . '/../lib/orders.php';
 
 start_session();
 
@@ -49,6 +50,25 @@ try {
 
     if ($path === '/api/me' && $method === 'GET') {
         echo json_encode(['user' => current_user()]);
+        exit;
+    }
+
+    if ($path === '/api/orders' && $method === 'GET') {
+        $user = require_user();
+        if (!$user) {
+            exit;
+        }
+        echo json_encode(list_orders($user['id']));
+        exit;
+    }
+
+    if ($path === '/api/orders' && $method === 'POST') {
+        $user = require_user();
+        if (!$user) {
+            exit;
+        }
+        $body = read_json();
+        echo json_encode(place_order($user['id'], is_array($body['items'] ?? null) ? $body['items'] : []));
         exit;
     }
 
