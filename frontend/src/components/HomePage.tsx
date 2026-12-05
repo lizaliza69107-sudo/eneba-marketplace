@@ -45,9 +45,13 @@ function GameRow({ title, products }: { title: string; products: Product[] }) {
       <div className="grid">
         {products.map((product) => (
           <a key={product.id} className="card" href={`#/product/${product.id}`}>
-            <div className="cover" style={{ background: product.coverColor }}>
-              {product.name}
-            </div>
+           <div className="cover" style={{ background: product.coverColor }}>
+  <img
+    src={`/covers/${product.name.toLowerCase().replaceAll(' ', '-')}.png`}
+    alt={`${product.name} game cover`}
+    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+  />
+</div>
             <div className="info">
               <h2>{product.name}</h2>
               <p>{product.platform}</p>
