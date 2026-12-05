@@ -16,10 +16,7 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 try {
     if ($path === '/api/home' && $method === 'GET') {
-        echo json_encode([
-            'title' => 'Game key marketplace',
-            'message' => 'This homepage is loaded from the PHP backend.',
-        ]);
+        echo json_encode(home_payload());
         exit;
     }
 

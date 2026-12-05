@@ -71,6 +71,31 @@ function list_products(array $query): array
     ];
 }
 
+function section_products(string $where, string $orderBy, int $limit): array
+{
+    $sql = "SELECT p.id, p.name, p.platform, p.cover_color,
+                   COALESCE(MIN(o.price_cents), p.price_cents) AS price_cents
+            FROM products p
+            LEFT JOIN offers o ON o.product_id = p.id
+            $where
+            GROUP BY p.id
+            $orderBy
+            LIMIT $limit";
+
+    return array_map('map_product', db()->query($sql)->fetchAll());
+}
+
+function home_payload(): array
+{
+    return [
+        'title' => 'Game key marketplace',
+        'message' => 'This homepage is loaded from the PHP backend.',
+        'featured' => section_products('WHERE p.is_featured = true', 'ORDER BY p.name ASC', 4),
+        'deals' => section_products('', 'ORDER BY price_cents ASC', 4),
+        'bestSellers' => section_products('', 'ORDER BY p.units_sold DESC, p.name ASC', 4),
+    ];
+}
+
 function find_product(int $id): ?array
 {
     $statement = db()->prepare(

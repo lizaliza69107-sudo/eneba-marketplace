@@ -6,15 +6,16 @@ import AuthPage from './components/AuthPage.tsx'
 import CartPage from './components/CartPage.tsx'
 import Catalog from './components/Catalog.tsx'
 import CheckoutPage from './components/CheckoutPage.tsx'
+import HomePage from './components/HomePage.tsx'
 import OrdersPage from './components/OrdersPage.tsx'
 import ProductPage from './components/ProductPage.tsx'
 import type { CartItem, User } from './types.ts'
 
 function useRoute() {
-  const [hash, setHash] = useState(window.location.hash || '#/store')
+  const [hash, setHash] = useState(window.location.hash || '#/')
 
   useEffect(() => {
-    const sync = () => setHash(window.location.hash || '#/store')
+    const sync = () => setHash(window.location.hash || '#/')
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
   }, [])
@@ -41,8 +42,10 @@ export default function App() {
     saveCart(items)
   }
 
-  let page = <Catalog favoriteIds={favoriteIds} setFavoriteIds={setFavoriteIds} />
-  if (productMatch) {
+  let page = <HomePage />
+  if (route === '#/store') {
+    page = <Catalog favoriteIds={favoriteIds} setFavoriteIds={setFavoriteIds} />
+  } else if (productMatch) {
     page = (
       <ProductPage
         productId={Number(productMatch[1])}
@@ -64,8 +67,9 @@ export default function App() {
   return (
     <div className="page">
       <header className="topbar">
-        <a className="logo" href="#/store">Marketplace</a>
+        <a className="logo" href="#/">Marketplace</a>
         <nav>
+          <a href="#/">Home</a>
           <a href="#/store">Store</a>
           <a href="#/cart">Cart ({itemCount})</a>
           <a href="#/orders">Orders</a>
