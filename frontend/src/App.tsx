@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import { api } from './api.ts'
 import { addToCart, readCart, saveCart } from './cart.ts'
+import AuthPage from './components/AuthPage.tsx'
 import CartPage from './components/CartPage.tsx'
 import Catalog from './components/Catalog.tsx'
 import ProductPage from './components/ProductPage.tsx'
-import type { CartItem } from './types.ts'
+import type { CartItem, User } from './types.ts'
 
 function useRoute() {
   const [hash, setHash] = useState(window.location.hash || '#/store')
@@ -22,7 +24,14 @@ export default function App() {
   const route = useRoute()
   const [favoriteIds, setFavoriteIds] = useState<number[]>([])
   const [cart, setCart] = useState<CartItem[]>(() => readCart())
+  const [user, setUser] = useState<User | null>(null)
   const productMatch = route.match(/^#\/product\/(\d+)$/)
+
+  useEffect(() => {
+    api<{ user: User | null }>('/api/me')
+      .then((data) => setUser(data.user))
+      .catch(() => setUser(null))
+  }, [])
   const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0)
 
   function updateCart(items: CartItem[]) {
@@ -42,6 +51,8 @@ export default function App() {
     )
   } else if (route === '#/cart') {
     page = <CartPage items={cart} onChange={updateCart} />
+  } else if (route === '#/login' || route === '#/register') {
+    page = <AuthPage mode={route === '#/login' ? 'login' : 'register'} onSuccess={setUser} />
   }
 
   return (
@@ -51,6 +62,18 @@ export default function App() {
         <nav>
           <a href="#/store">Store</a>
           <a href="#/cart">Cart ({itemCount})</a>
+          {user ? (
+            <button
+              type="button"
+              onClick={() => {
+                api('/api/logout', { method: 'POST' }).finally(() => setUser(null))
+              }}
+            >
+              Log out {user.name}
+            </button>
+          ) : (
+            <a href="#/login">Log in</a>
+          )}
         </nav>
       </header>
       {page}

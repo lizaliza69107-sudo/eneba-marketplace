@@ -143,6 +143,27 @@ main {
   max-width: 760px;
 }
 
+.form {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.form input,
+.toolbar input,
+.toolbar select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.topbar nav button {
+  border: 0;
+  background: transparent;
+  color: #f4f6f8;
+  font: inherit;
+  cursor: pointer;
+}
+
 .cart-list {
   list-style: none;
   margin: 0;
