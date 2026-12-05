@@ -10,16 +10,42 @@ function db(): PDO
         return $pdo;
     }
 
-    $dsn = getenv('DATABASE_URL');
-    if ($dsn === false || $dsn === '') {
-        $dsn = 'pgsql:host=127.0.0.1;port=5432;dbname=marketplace';
+    $databaseUrl = getenv('DATABASE_URL');
+    if ($databaseUrl === false || $databaseUrl === '') {
+        $databaseUrl = 'pgsql:host=127.0.0.1;port=5432;dbname=marketplace';
     }
 
-    $pdo = new PDO($dsn);
+    [$dsn, $user, $password] = database_pdo($databaseUrl);
+    $pdo = new PDO($dsn, $user, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
     return $pdo;
+}
+
+function database_pdo(string $databaseUrl): array
+{
+    if (!str_starts_with($databaseUrl, 'postgres://') && !str_starts_with($databaseUrl, 'postgresql://')) {
+        return [$databaseUrl, null, null];
+    }
+
+    $parts = parse_url($databaseUrl);
+    $host = $parts['host'] ?? '127.0.0.1';
+    $port = $parts['port'] ?? 5432;
+    $name = ltrim($parts['path'] ?? '/marketplace', '/');
+    $user = isset($parts['user']) ? rawurldecode($parts['user']) : null;
+    $password = isset($parts['pass']) ? rawurldecode($parts['pass']) : null;
+    $query = [];
+    if (!empty($parts['query'])) {
+        parse_str($parts['query'], $query);
+    }
+
+    $dsn = "pgsql:host=$host;port=$port;dbname=$name";
+    if (isset($query['sslmode'])) {
+        $dsn .= ';sslmode=' . $query['sslmode'];
+    }
+
+    return [$dsn, $user, $password];
 }
 
 function map_product(array $row): array
